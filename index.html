@@ -118,23 +118,22 @@ button{font-family:inherit}
 <script>
 /* ================= הגדרות ================= */
 const KEEP_MS = 24 * 60 * 60 * 1000;
-const RELOAD_MS = 5 * 60 * 1000;     // בדיקה לקובץ עדכני כל 5 דקות
+const RELOAD_MS = 2 * 60 * 1000;     // בדיקה לקובץ עדכני כל 2 דקות
 const CATS = ['il','world','ai'];
 const TITLES = { il:'🇮🇱 חדשות ישראל', world:'🌍 חדשות העולם', ai:'🤖 AI וחידושים', saved:'⭐ שמורים' };
 const CAT_COLOR = { il:'#475569', world:'#059669', ai:'#7c3aed' };
 
-// מקור הנתונים: קודם raw.githubusercontent (מתעדכן מהר), ואם לא — news.json מהאתר עצמו
+// מקור הנתונים: news.json בענף news-data בריפו (נפרד מהאתר, כדי שהאתר לא ייבנה מחדש בכל עדכון)
+const DATA_BRANCH = 'news-data';
 function dataUrls(){
-  const urls = [];
   const host = location.hostname;
   if (host.endsWith('.github.io')){
     const owner = host.split('.')[0];
     const seg = location.pathname.split('/').filter(Boolean)[0];
     const repo = (seg && !seg.includes('.')) ? seg : owner + '.github.io';
-    urls.push('https://raw.githubusercontent.com/' + owner + '/' + repo + '/main/news.json');
+    return ['https://raw.githubusercontent.com/' + owner + '/' + repo + '/' + DATA_BRANCH + '/news.json'];
   }
-  urls.push('news.json');
-  return urls;
+  return ['news.json'];
 }
 
 /* ================= אחסון מקומי ================= */
