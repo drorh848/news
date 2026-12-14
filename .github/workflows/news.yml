@@ -1,8 +1,10 @@
 name: Update news
 
+# מופעל כל 5 דקות על ידי cron-job.org (workflow_dispatch)
+# התזמון של GitHub נשאר כגיבוי
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -25,22 +27,33 @@ jobs:
         with:
           node-version: 20
 
-      - name: Fetch feeds and save
+      - name: Fetch feeds and save to news-data branch
         run: |
-          git config user.name "news-bot"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "news-bot"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ROOT="$PWD"
           for attempt in 1 2 3; do
             echo "=== Attempt $attempt ==="
-            git fetch origin main
-            git reset --hard origin/main
-            node fetch-news.mjs
+            cd "$ROOT"
+            rm -rf data
+            git worktree prune
+            if git fetch origin news-data 2>/dev/null; then
+              git worktree add --detach data FETCH_HEAD
+            else
+              echo "Branch news-data not found - creating it"
+              git worktree add --detach data HEAD
+              (cd data && git checkout --orphan news-data-new && git rm -rfq . && git clean -fdq)
+              if [ -f news.json ]; then cp news.json data/news.json; fi
+            fi
+            cd data
+            node "$ROOT/fetch-news.mjs"
             git add news.json
-            if git diff --staged --quiet; then
+            if git diff --cached --quiet; then
               echo "No changes"
               exit 0
             fi
-            git commit -m "Update news"
-            if git push origin HEAD:main; then
+            git commit -qm "Update news"
+            if git push origin HEAD:refs/heads/news-data; then
               echo "Saved"
               exit 0
             fi
