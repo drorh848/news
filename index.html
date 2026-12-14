@@ -11,34 +11,38 @@
 <style>
 :root{
   --bg:#0f172a;--card:#1e293b;--card2:#273449;--text:#f1f5f9;--muted:#94a3b8;
-  --il:#2563eb;--world:#059669;--new:#f59e0b;--err:#ef4444;--line:#334155;
+  --new:#f59e0b;--err:#ef4444;--line:#334155;--link:#60a5fa;--star:#facc15;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;height:100%}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100%}
 body{overscroll-behavior-y:contain}
-.screen{display:none;min-height:100%;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 24px)}
+button{font-family:inherit}
+.screen{display:none;min-height:100vh;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 24px)}
 .screen.active{display:block}
 
 /* מסך בית */
-.home-title{font-size:28px;font-weight:800;margin:18px 0 4px}
-.home-sub{color:var(--muted);font-size:14px;margin-bottom:26px}
-.big-btn{display:block;width:100%;border:0;border-radius:20px;padding:26px 22px;margin-bottom:18px;color:#fff;text-align:right;cursor:pointer;position:relative;overflow:hidden}
+.home-title{font-size:28px;font-weight:800;margin:14px 0 4px}
+.home-sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big-btn{border:0;border-radius:20px;padding:20px 16px;color:#fff;text-align:right;cursor:pointer;min-height:140px;display:flex;flex-direction:column;justify-content:space-between}
 .big-btn.il{background:linear-gradient(135deg,#1d4ed8,#3b82f6)}
 .big-btn.world{background:linear-gradient(135deg,#047857,#10b981)}
-.big-btn .emoji{font-size:40px;display:block;margin-bottom:8px}
-.big-btn .name{font-size:24px;font-weight:800}
-.big-btn .info{font-size:14px;opacity:.9;margin-top:6px}
-.badge-new{display:inline-block;background:var(--new);color:#111;font-weight:700;font-size:12px;border-radius:999px;padding:2px 9px;margin-inline-start:6px}
-.home-foot{color:var(--muted);font-size:12px;text-align:center;margin-top:20px;line-height:1.7}
+.big-btn.ai{background:linear-gradient(135deg,#6d28d9,#a855f7)}
+.big-btn.saved{background:linear-gradient(135deg,#a16207,#eab308)}
+.big-btn .emoji{font-size:32px}
+.big-btn .name{font-size:19px;font-weight:800;margin-top:6px}
+.big-btn .info{font-size:13px;opacity:.92;margin-top:4px;line-height:1.5}
+.badge-new{display:inline-block;background:#fff;color:#111;font-weight:700;font-size:11px;border-radius:999px;padding:1px 8px;margin-top:4px}
+.home-foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px;line-height:1.8}
+.home-foot .err{color:var(--err)}
 
 /* מסך מדור */
-.topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px;margin-top:-4px}
+.topbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0 10px}
 .topbar-row{display:flex;align-items:center;gap:10px}
-.back{background:var(--card);border:0;color:var(--text);font-size:20px;width:42px;height:42px;border-radius:12px;cursor:pointer}
-.sec-title{font-size:22px;font-weight:800;flex:1}
-.refresh{background:var(--card);border:0;color:var(--text);font-size:18px;width:42px;height:42px;border-radius:12px;cursor:pointer}
-.refresh.spin{animation:spin 1s linear infinite}
+.icon-btn{background:var(--card);border:0;color:var(--text);font-size:20px;width:42px;height:42px;border-radius:12px;cursor:pointer;flex:0 0 auto}
+.icon-btn.spin{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(-360deg)}}
+.sec-title{font-size:21px;font-weight:800;flex:1}
 .status{color:var(--muted);font-size:12px;margin:6px 2px 0}
 .status .err{color:var(--err)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
@@ -47,15 +51,22 @@ body{overscroll-behavior-y:contain}
 .chip.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
 
 .ptr{height:0;overflow:hidden;text-align:center;color:var(--muted);font-size:13px;transition:height .2s}
-.list{margin-top:6px}
-.item{display:block;background:var(--card);border-radius:14px;padding:13px 14px;margin-bottom:10px;color:var(--text);text-decoration:none}
-.item:active{background:var(--card2)}
-.item .meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:6px}
-.src{color:#fff;font-weight:700;border-radius:6px;padding:2px 7px;font-size:11px}
-.item .t{font-size:16px;line-height:1.45;font-weight:600}
+.item{background:var(--card);border-radius:14px;padding:12px 14px 8px;margin-bottom:10px}
 .item.is-new{border-inline-start:4px solid var(--new)}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12px;color:var(--muted);margin-bottom:6px}
+.src{color:#fff;font-weight:700;border-radius:6px;padding:2px 7px;font-size:11px}
 .tag-new{background:var(--new);color:#111;font-weight:700;border-radius:6px;padding:1px 6px;font-size:11px}
+.tag-tr{background:#334155;color:#cbd5e1;border-radius:6px;padding:1px 6px;font-size:11px}
+.t{font-size:16px;line-height:1.45;font-weight:600}
+.orig{font-size:12px;color:var(--muted);margin-top:4px;direction:ltr;text-align:left;line-height:1.4}
+.actions{display:flex;align-items:center;gap:16px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line)}
+.act{background:none;border:0;color:var(--muted);font-size:13px;padding:4px 0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.act.link{color:var(--link)}
+.act.star.on{color:var(--star);font-weight:700}
+.act.small{font-size:12px}
 .empty{color:var(--muted);text-align:center;padding:50px 10px;line-height:1.8}
+.toast{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 20px);left:50%;transform:translateX(-50%);background:#f1f5f9;color:#0f172a;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .25s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
@@ -63,94 +74,85 @@ body{overscroll-behavior-y:contain}
 <!-- מסך בית -->
 <section id="home" class="screen active">
   <div class="home-title">חדשות</div>
-  <div class="home-sub" id="homeClock"></div>
+  <div class="home-sub" id="homeDate"></div>
 
-  <button class="big-btn il" onclick="go('il')">
-    <span class="emoji">🇮🇱</span>
-    <span class="name">חדשות ישראל</span>
-    <div class="info" id="infoIl">טוען…</div>
-  </button>
-
-  <button class="big-btn world" onclick="go('world')">
-    <span class="emoji">🌍</span>
-    <span class="name">חדשות העולם</span>
-    <div class="info" id="infoWorld">טוען…</div>
-  </button>
-
-  <div class="home-foot">
-    ידיעות נשמרות 24 שעות ממועד הפרסום ונמחקות אוטומטית<br>
-    רענון אוטומטי כל 10 דקות
+  <div class="grid">
+    <button class="big-btn il" onclick="go('il')">
+      <div><div class="emoji">🇮🇱</div><div class="name">ישראל</div></div>
+      <div class="info" id="info-il">טוען…</div>
+    </button>
+    <button class="big-btn world" onclick="go('world')">
+      <div><div class="emoji">🌍</div><div class="name">עולם</div></div>
+      <div class="info" id="info-world">טוען…</div>
+    </button>
+    <button class="big-btn ai" onclick="go('ai')">
+      <div><div class="emoji">🤖</div><div class="name">AI וחידושים</div></div>
+      <div class="info" id="info-ai">טוען…</div>
+    </button>
+    <button class="big-btn saved" onclick="go('saved')">
+      <div><div class="emoji">⭐</div><div class="name">שמורים</div></div>
+      <div class="info" id="info-saved"></div>
+    </button>
   </div>
+
+  <div class="home-foot" id="homeFoot"></div>
 </section>
 
 <!-- מסך מדור -->
 <section id="section" class="screen">
   <div class="topbar">
     <div class="topbar-row">
-      <button class="back" onclick="history.back()">→</button>
+      <button class="icon-btn" onclick="history.back()">→</button>
       <div class="sec-title" id="secTitle"></div>
-      <button class="refresh" id="refreshBtn" onclick="refreshAll(true)">⟳</button>
+      <button class="icon-btn" id="refreshBtn" onclick="loadData(true)">⟳</button>
     </div>
     <div class="status" id="status"></div>
     <div class="chips" id="chips"></div>
   </div>
-  <div class="ptr" id="ptr">שחרר לרענון</div>
-  <div class="list" id="list"></div>
+  <div class="ptr" id="ptr"></div>
+  <div id="list"></div>
 </section>
+
+<div class="toast" id="toast"></div>
 
 <script>
 /* ================= הגדרות ================= */
-const KEEP_MS = 24 * 60 * 60 * 1000;       // 24 שעות
-const AUTO_REFRESH_MS = 10 * 60 * 1000;    // 10 דקות
-const FETCH_TIMEOUT = 15000;
+const KEEP_MS = 24 * 60 * 60 * 1000;
+const RELOAD_MS = 5 * 60 * 1000;     // בדיקה לקובץ עדכני כל 5 דקות
+const CATS = ['il','world','ai'];
+const TITLES = { il:'🇮🇱 חדשות ישראל', world:'🌍 חדשות העולם', ai:'🤖 AI וחידושים', saved:'⭐ שמורים' };
+const CAT_COLOR = { il:'#475569', world:'#059669', ai:'#7c3aed' };
 
-// חיפוש בגוגל חדשות לפי אתר, בעברית, רק מהיממה האחרונה
-function gn(q){
-  return 'https://news.google.com/rss/search?q=' + encodeURIComponent(q + ' when:1d') + '&hl=he&gl=IL&ceid=IL:he';
+// מקור הנתונים: קודם raw.githubusercontent (מתעדכן מהר), ואם לא — news.json מהאתר עצמו
+function dataUrls(){
+  const urls = [];
+  const host = location.hostname;
+  if (host.endsWith('.github.io')){
+    const owner = host.split('.')[0];
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    const repo = (seg && !seg.includes('.')) ? seg : owner + '.github.io';
+    urls.push('https://raw.githubusercontent.com/' + owner + '/' + repo + '/main/news.json');
+  }
+  urls.push('news.json');
+  return urls;
 }
 
-const FEEDS = {
-  il: [
-    { id:'ynet',  name:'ynet',      color:'#dc2626', url:'https://www.ynet.co.il/Integration/StoryRss1854.xml' },
-    { id:'n12',   name:'N12',       color:'#7c3aed', url: gn('site:n12.co.il') },
-    { id:'c14',   name:'ערוץ 14',   color:'#0891b2', url: gn('site:c14.co.il OR site:now14.co.il') },
-    { id:'walla', name:'וואלה',     color:'#ea580c', url: gn('site:walla.co.il') },
-    { id:'maariv',name:'מעריב',     color:'#2563eb', url: gn('site:maariv.co.il') },
-    { id:'kan',   name:'כאן חדשות', color:'#16a34a', url: gn('site:kan.org.il') }
-  ],
-  world: [
-    // מדור "העולם" של גוגל חדשות בעברית — כותרות מאתרי החדשות הישראליים
-    { id:'gnworld', name:'עולם', color:'#059669', url:'https://news.google.com/rss/headlines/section/topic/WORLD?hl=he&gl=IL&ceid=IL:he', multiSource:true }
-  ]
-};
+/* ================= אחסון מקומי ================= */
+function load(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
-const TITLES = { il:'🇮🇱 חדשות ישראל', world:'🌍 חדשות העולם' };
-
-// שירותי ביניים לעקיפת CORS — נבדקים לפי הסדר
-const PROXIES = [
-  u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
-  u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
-  u => 'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(u)
-];
-
-/* ================= אחסון ================= */
-function load(key, def){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : def; }catch(e){ return def; } }
-function save(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
-
-let store = { il: load('news_il', []), world: load('news_world', []) };
-let lastVisit = load('news_lastVisit', { il:0, world:0 });
-let lastUpdate = load('news_lastUpdate', { il:0, world:0 });
-let feedErrors = { il:[], world:[] };
-let current = null;          // מדור פתוח
-let filter = 'all';
+let data = load('news_cache', null);                 // עותק אחרון לשימוש גם בלי רשת
+let saved = load('news_saved', {});                  // key -> item
+let lastVisit = load('news_lastVisit', { il:0, world:0, ai:0 });
+let fetchError = false;
 let loading = false;
-let goodProxy = load('news_proxy', 0);
+let current = null;
+let filter = 'all';
+let lastVisitShown = 0;
 
 /* ================= עזרים ================= */
-function norm(t){ return (t||'').replace(/[\s"'״׳"“”‘’.,:;!?\-–—|()\[\]]/g,'').toLowerCase(); }
-function decode(html){ const d = document.createElement('textarea'); d.innerHTML = html; return d.value; }
-function esc(s){ return (s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-
+function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function norm(t){ return (t||'').replace(/[\s"'״׳“”‘’.,:;!?\-–—|()\[\]]/g,'').toLowerCase(); }
 function timeAgo(ts){
   const m = Math.floor((Date.now() - ts) / 60000);
   if (m < 1) return 'עכשיו';
@@ -158,203 +160,177 @@ function timeAgo(ts){
   const h = Math.floor(m / 60);
   if (h === 1) return 'לפני שעה';
   if (h === 2) return 'לפני שעתיים';
-  return 'לפני ' + h + ' שעות';
+  if (h < 24) return 'לפני ' + h + ' שעות';
+  const d = Math.floor(h / 24);
+  return d === 1 ? 'אתמול' : 'לפני ' + d + ' ימים';
 }
-function clock(ts){
-  const d = new Date(ts);
-  return d.toLocaleTimeString('he-IL', { hour:'2-digit', minute:'2-digit' });
+function clock(ts){ return new Date(ts).toLocaleTimeString('he-IL', { hour:'2-digit', minute:'2-digit' }); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1600);
 }
+function translateLink(url){ return 'https://translate.google.com/translate?sl=en&tl=iw&u=' + encodeURIComponent(url); }
 
-async function fetchWithTimeout(url){
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), FETCH_TIMEOUT);
-  try{
-    const r = await fetch(url, { signal: ctrl.signal, cache:'no-store' });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    const txt = await r.text();
-    if (!txt.includes('<item')) throw new Error('no items');
-    return txt;
-  } finally { clearTimeout(t); }
-}
-
-// מנסה קודם את השירות שעבד בפעם הקודמת, ואז את השאר
-async function fetchFeed(url){
-  const order = [goodProxy, ...PROXIES.map((_, i) => i).filter(i => i !== goodProxy)];
-  let lastErr;
-  for (const i of order){
-    try{
-      const txt = await fetchWithTimeout(PROXIES[i](url));
-      if (i !== goodProxy){ goodProxy = i; save('news_proxy', i); }
-      return txt;
-    }catch(e){ lastErr = e; }
-  }
-  throw lastErr || new Error('fetch failed');
-}
-
-function parseFeed(xmlText, feed){
-  const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
-  const items = [...doc.querySelectorAll('item')];
-  const out = [];
-  for (const it of items){
-    let title = decode(it.querySelector('title')?.textContent || '').trim();
-    const link = (it.querySelector('link')?.textContent || '').trim();
-    const pubStr = it.querySelector('pubDate')?.textContent || '';
-    let pub = Date.parse(pubStr);
-    if (isNaN(pub)) pub = Date.now();
-    if (pub > Date.now()) pub = Date.now();
-
-    let srcName = feed.name;
-    const srcEl = it.querySelector('source');
-    if (feed.multiSource && srcEl) srcName = srcEl.textContent.trim();
-
-    // גוגל חדשות מוסיף " - שם האתר" בסוף הכותרת
-    if (srcEl){
-      const s = srcEl.textContent.trim();
-      if (s && title.endsWith(' - ' + s)) title = title.slice(0, -(s.length + 3)).trim();
-    }
-    if (!title || !link) continue;
-
-    out.push({
-      key: feed.id + '|' + norm(title),
-      title, link, pub,
-      src: srcName,
-      color: feed.multiSource ? null : feed.color,
-      seen: Date.now()
-    });
-  }
-  return out;
-}
-
-/* ================= רענון ================= */
-async function refreshCategory(cat){
-  const feeds = FEEDS[cat];
-  const errors = [];
-  const results = await Promise.all(feeds.map(async f => {
-    try { return parseFeed(await fetchFeed(f.url), f); }
-    catch(e){ errors.push(f.name); return []; }
-  }));
-
-  const map = new Map(store[cat].map(x => [x.key, x]));
-  for (const list of results){
-    for (const n of list){
-      if (Date.now() - n.pub > KEEP_MS) continue;     // ישן מדי — לא נכנס
-      if (!map.has(n.key)) map.set(n.key, n);          // חדש — נשמר עם זמן הופעה
-    }
-  }
-  store[cat] = [...map.values()];
-  feedErrors[cat] = errors;
-  if (errors.length < feeds.length) lastUpdate[cat] = Date.now();
-}
-
-function purge(){
-  const now = Date.now();
-  for (const cat of ['il','world']){
-    store[cat] = store[cat].filter(x => now - x.pub < KEEP_MS);
-    save('news_' + cat, store[cat]);
-  }
-  save('news_lastUpdate', lastUpdate);
-}
-
-async function refreshAll(manual){
+/* ================= טעינת נתונים ================= */
+async function loadData(manual){
   if (loading) return;
   loading = true;
   document.getElementById('refreshBtn').classList.add('spin');
-  if (manual) setStatus('מרענן…');
-  try{
-    await Promise.all([refreshCategory('il'), refreshCategory('world')]);
-  } finally {
-    purge();
-    loading = false;
-    document.getElementById('refreshBtn').classList.remove('spin');
-    renderHome();
-    if (current) renderSection();
+  let ok = false;
+  for (const u of dataUrls()){
+    try{
+      const r = await fetch(u + (u.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache:'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      if (!j || !j.items) throw new Error('bad');
+      if (!data || (j.updated || 0) >= (data.updated || 0)){ data = j; save('news_cache', data); }
+      ok = true; break;
+    }catch(e){}
   }
+  fetchError = !ok;
+  loading = false;
+  document.getElementById('refreshBtn').classList.remove('spin');
+  if (manual) toast(ok ? 'עודכן' : 'אין חיבור — מוצג עותק אחרון');
+  renderAll();
 }
 
-/* ================= הפרדה בין המדורים ================= */
-// ידיעה שמופיעה בחדשות העולם לא תוצג גם בחדשות ישראל
+/* ================= נתונים לתצוגה ================= */
 function itemsFor(cat){
-  let items = store[cat];
+  if (!data || !data.items) return [];
+  const now = Date.now();
+  let items = (data.items[cat] || []).filter(x => now - x.pub < KEEP_MS);
   if (cat === 'il'){
-    const worldTitles = new Set(store.world.map(x => norm(x.title)));
-    items = items.filter(x => !worldTitles.has(norm(x.title)));
+    // ידיעה שמופיעה בחדשות העולם לא תוצג גם בישראל
+    const w = new Set((data.items.world || []).map(x => norm(x.title)));
+    items = items.filter(x => !w.has(norm(x.title)));
   }
-  return items.slice().sort((a, b) => b.pub - a.pub);
+  return items.sort((a,b) => b.pub - a.pub);
+}
+function savedList(){
+  return Object.values(saved).sort((a,b) => (b.savedAt||0) - (a.savedAt||0));
+}
+
+/* ================= שמירה ================= */
+function toggleSave(key, cat){
+  if (saved[key]){
+    delete saved[key];
+    toast('הוסר מהשמורים');
+  } else {
+    const it = (data.items[cat] || []).find(x => x.key === key);
+    if (!it) return;
+    saved[key] = { ...it, cat, savedAt: Date.now() };
+    toast('⭐ נשמר');
+  }
+  save('news_saved', saved);
+  renderSection();
 }
 
 /* ================= תצוגה ================= */
+function renderAll(){ renderHome(); if (current) renderSection(); }
+
 function renderHome(){
-  const now = new Date();
-  document.getElementById('homeClock').textContent =
-    now.toLocaleDateString('he-IL', { weekday:'long', day:'numeric', month:'long' });
+  document.getElementById('homeDate').textContent =
+    new Date().toLocaleDateString('he-IL', { weekday:'long', day:'numeric', month:'long' });
 
-  for (const cat of ['il','world']){
+  for (const cat of CATS){
     const items = itemsFor(cat);
-    const newCount = items.filter(x => x.seen > lastVisit[cat] && lastVisit[cat] > 0).length;
-    const el = document.getElementById(cat === 'il' ? 'infoIl' : 'infoWorld');
-    if (!items.length){ el.textContent = loading ? 'טוען…' : 'אין ידיעות כרגע'; continue; }
-    el.innerHTML = items.length + ' ידיעות מ-24 השעות האחרונות' +
-      (newCount ? '<span class="badge-new">' + newCount + ' חדשות</span>' : '');
+    const el = document.getElementById('info-' + cat);
+    if (!data){ el.textContent = loading ? 'טוען…' : 'ממתין לעדכון ראשון'; continue; }
+    const nw = lastVisit[cat] ? items.filter(x => (x.added || 0) > lastVisit[cat]).length : 0;
+    el.innerHTML = items.length + ' ידיעות' + (nw ? '<br><span class="badge-new">' + nw + ' חדשות</span>' : '');
   }
-}
+  const sc = Object.keys(saved).length;
+  document.getElementById('info-saved').textContent = sc ? sc + ' כתבות' : 'אין עדיין';
 
-function setStatus(html){ document.getElementById('status').innerHTML = html; }
+  let foot = '';
+  if (data && data.updated) foot += 'עדכון אחרון מהשרת: ' + timeAgo(data.updated) + ' (' + clock(data.updated) + ')<br>';
+  if (fetchError) foot += '<span class="err">אין חיבור לשרת — מוצג עותק אחרון</span><br>';
+  if (!data && !loading) foot += '<span class="err">עדיין אין קובץ חדשות. יש להפעיל את המשימה ב-GitHub Actions</span><br>';
+  foot += 'ידיעות נמחקות אחרי 24 שעות · כתבות שמורות נשארות';
+  document.getElementById('homeFoot').innerHTML = foot;
+}
 
 function renderSection(){
   const cat = current;
-  const items = itemsFor(cat);
+  const isSaved = cat === 'saved';
+  const items = isSaved ? savedList() : itemsFor(cat);
 
-  // צ'יפים לסינון לפי מקור
+  // צ'יפים לפי מקור
   const sources = [...new Set(items.map(x => x.src))];
   if (filter !== 'all' && !sources.includes(filter)) filter = 'all';
-  const chipsHtml = ['all', ...sources].map(s =>
-    '<button class="chip' + (s === filter ? ' on' : '') + '" data-s="' + esc(s) + '">' +
-    (s === 'all' ? 'הכל (' + items.length + ')' : esc(s) + ' (' + items.filter(x => x.src === s).length + ')') +
-    '</button>').join('');
   const chips = document.getElementById('chips');
-  chips.innerHTML = chipsHtml;
+  chips.innerHTML = (sources.length > 1 ? ['all', ...sources] : []).map(s =>
+    '<button class="chip' + (s === filter ? ' on' : '') + '" data-s="' + esc(s) + '">' +
+    (s === 'all' ? 'הכל (' + items.length + ')' : esc(s) + ' (' + items.filter(x => x.src === s).length + ')') + '</button>'
+  ).join('');
   chips.querySelectorAll('.chip').forEach(b => b.onclick = () => { filter = b.dataset.s; renderSection(); window.scrollTo(0,0); });
 
-  // שורת סטטוס
-  let st = lastUpdate[cat] ? 'עודכן ב-' + clock(lastUpdate[cat]) : '';
-  if (feedErrors[cat].length) st += (st ? ' · ' : '') + '<span class="err">לא נטען: ' + esc(feedErrors[cat].join(', ')) + '</span>';
-  setStatus(st);
+  // סטטוס
+  let st = '';
+  if (!isSaved && data){
+    st = 'עודכן ' + timeAgo(data.updated) + ' (' + clock(data.updated) + ')';
+    const errs = (data.errors && data.errors[cat]) || [];
+    if (errs.length) st += ' · <span class="err">לא נטען: ' + esc(errs.join(', ')) + '</span>';
+  }
+  if (fetchError && !isSaved) st += (st ? ' · ' : '') + '<span class="err">אין חיבור</span>';
+  if (isSaved) st = 'כתבות שמורות נשארות עד שתסיר אותן';
+  document.getElementById('status').innerHTML = st;
 
   const shown = filter === 'all' ? items : items.filter(x => x.src === filter);
   const list = document.getElementById('list');
   if (!shown.length){
-    list.innerHTML = '<div class="empty">' + (loading ? 'טוען ידיעות…' : 'אין ידיעות להצגה<br>משוך למטה לרענון') + '</div>';
+    list.innerHTML = '<div class="empty">' +
+      (isSaved ? 'אין כתבות שמורות<br>לחץ ☆ ליד כתבה כדי לשמור' :
+       !data ? 'ממתין לעדכון הראשון מהשרת' : 'אין ידיעות להצגה<br>משוך למטה לרענון') + '</div>';
     return;
   }
-  const lv = lastVisitShown;
+
   list.innerHTML = shown.map(x => {
-    const isNew = lv > 0 && x.seen > lv;
-    const color = x.color || (cat === 'world' ? '#059669' : '#475569');
-    return '<a class="item' + (isNew ? ' is-new' : '') + '" href="' + esc(x.link) + '" target="_blank" rel="noopener">' +
-      '<div class="meta"><span class="src" style="background:' + color + '">' + esc(x.src) + '</span>' +
-      '<span>' + timeAgo(x.pub) + ' · ' + clock(x.pub) + '</span>' +
-      (isNew ? '<span class="tag-new">חדש</span>' : '') + '</div>' +
-      '<div class="t">' + esc(x.title) + '</div></a>';
+    const itemCat = isSaved ? x.cat : cat;
+    const isNew = !isSaved && lastVisitShown > 0 && (x.added || 0) > lastVisitShown;
+    const color = x.color || CAT_COLOR[itemCat] || '#475569';
+    const on = !!saved[x.key];
+    const mainLink = x.translated ? translateLink(x.link) : x.link;
+    return '<div class="item' + (isNew ? ' is-new' : '') + '">' +
+      '<div class="meta">' +
+        '<span class="src" style="background:' + color + '">' + esc(x.src) + '</span>' +
+        '<span>' + (isSaved ? 'נשמר ' + timeAgo(x.savedAt) : timeAgo(x.pub) + ' · ' + clock(x.pub)) + '</span>' +
+        (isNew ? '<span class="tag-new">חדש</span>' : '') +
+        (x.translated ? '<span class="tag-tr">תורגם מאנגלית</span>' : '') +
+      '</div>' +
+      '<div class="t">' + esc(x.title) + '</div>' +
+      (x.translated && x.origTitle ? '<div class="orig">' + esc(x.origTitle) + '</div>' : '') +
+      '<div class="actions">' +
+        '<button class="act star' + (on ? ' on' : '') + '" data-k="' + esc(x.key) + '" data-c="' + itemCat + '">' + (on ? '★ נשמר' : '☆ שמור') + '</button>' +
+        '<a class="act link" href="' + esc(mainLink) + '" target="_blank" rel="noopener">🔗 לכתבה</a>' +
+        (x.translated ? '<a class="act small" href="' + esc(x.link) + '" target="_blank" rel="noopener">מקור</a>' : '') +
+      '</div>' +
+    '</div>';
   }).join('');
+
+  list.querySelectorAll('.act.star').forEach(b => b.onclick = () => {
+    if (isSaved && saved[b.dataset.k]){
+      delete saved[b.dataset.k]; save('news_saved', saved); toast('הוסר מהשמורים'); renderSection();
+    } else toggleSave(b.dataset.k, b.dataset.c);
+  });
 }
 
 /* ================= ניווט ================= */
-let lastVisitShown = 0;
-
 function go(cat){ location.hash = cat; }
 
 function route(){
   const h = location.hash.replace('#','');
-  // ביציאה ממדור — מעדכן זמן ביקור אחרון
-  if (current && current !== h){
+  if (current && current !== h && CATS.includes(current)){
     lastVisit[current] = Date.now();
     save('news_lastVisit', lastVisit);
   }
-  if (h === 'il' || h === 'world'){
+  if (CATS.includes(h) || h === 'saved'){
     current = h;
     filter = 'all';
-    lastVisitShown = lastVisit[h];
+    lastVisitShown = lastVisit[h] || 0;
     document.getElementById('secTitle').textContent = TITLES[h];
+    document.getElementById('refreshBtn').style.visibility = h === 'saved' ? 'hidden' : 'visible';
     document.getElementById('home').classList.remove('active');
     document.getElementById('section').classList.add('active');
     window.scrollTo(0,0);
@@ -373,23 +349,22 @@ window.addEventListener('hashchange', route);
   let startY = 0, pulling = false, dist = 0;
   const ptr = document.getElementById('ptr');
   document.addEventListener('touchstart', e => {
-    if (!current || window.scrollY > 0) return;
+    if (!current || current === 'saved' || window.scrollY > 0) return;
     startY = e.touches[0].clientY; pulling = true; dist = 0;
   }, { passive:true });
   document.addEventListener('touchmove', e => {
     if (!pulling) return;
     dist = e.touches[0].clientY - startY;
     if (dist > 0 && window.scrollY === 0){
-      ptr.style.height = Math.min(dist / 2.5, 50) + 'px';
-      ptr.style.lineHeight = Math.min(dist / 2.5, 50) + 'px';
+      const h = Math.min(dist / 2.5, 50);
+      ptr.style.height = h + 'px'; ptr.style.lineHeight = h + 'px';
       ptr.textContent = dist > 120 ? 'שחרר לרענון' : 'משוך לרענון';
     }
   }, { passive:true });
   document.addEventListener('touchend', () => {
     if (!pulling) return;
-    pulling = false;
-    ptr.style.height = '0';
-    if (dist > 120) refreshAll(true);
+    pulling = false; ptr.style.height = '0';
+    if (dist > 120) loadData(true);
   });
 })();
 
@@ -405,28 +380,21 @@ window.addEventListener('hashchange', route);
     display:'standalone', background_color:'#0f172a', theme_color:'#0f172a', dir:'rtl', lang:'he',
     icons:[{ src:icon, sizes:'512x512', type:'image/svg+xml', purpose:'any' }]
   };
-  const link = document.createElement('link');
-  link.rel = 'manifest';
-  link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type:'application/json' }));
-  document.head.appendChild(link);
-  const apple = document.createElement('link');
-  apple.rel = 'apple-touch-icon'; apple.href = icon;
-  document.head.appendChild(apple);
+  const l = document.createElement('link');
+  l.rel = 'manifest';
+  l.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type:'application/json' }));
+  document.head.appendChild(l);
+  const a = document.createElement('link');
+  a.rel = 'apple-touch-icon'; a.href = icon;
+  document.head.appendChild(a);
 })();
 
 /* ================= הפעלה ================= */
-purge();
 route();
-refreshAll(false);
-setInterval(() => refreshAll(false), AUTO_REFRESH_MS);
-// כשחוזרים לאפליקציה אחרי זמן — רענון מיידי וניקוי ישנות
-document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible'){
-    const oldest = Math.min(lastUpdate.il || 0, lastUpdate.world || 0);
-    if (Date.now() - oldest > AUTO_REFRESH_MS) refreshAll(false); else { purge(); renderHome(); if (current) renderSection(); }
-  }
-});
-setInterval(() => { if (current) renderSection(); else renderHome(); }, 60000); // עדכון "לפני X דק׳"
+loadData(false);
+setInterval(() => loadData(false), RELOAD_MS);
+setInterval(renderAll, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadData(false); });
 </script>
 </body>
 </html>
